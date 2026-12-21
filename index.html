@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100b1b">
+  <meta name="description" content="SHADOW CLASH - Clash of Clans player inspector">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <title>SHADOW CLASH</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">S</div><div><b>SHADOW CLASH</b><small>PLAYER INSPECTOR</small></div></div>
+    <span class="version">V1.0</span>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">CLASH OF CLANS · PLAYER LOOKUP</div>
+      <h1>Explore the<br><span>Player Profile.</span></h1>
+      <p>Search a player tag to view their public game statistics.</p>
+      <form id="searchForm" class="search">
+        <span class="hash">#</span>
+        <input id="tag" maxlength="16" placeholder="Enter Player Tag" autocomplete="off" aria-label="Player Tag" required>
+        <button type="submit">SEARCH <span>↗</span></button>
+      </form>
+      <div class="hint">Example format: <b>#ABC123</b> · Use the player's public tag</div>
+    </section>
+    <section id="status" class="status" aria-live="polite">Enter a Player Tag to get started.</section>
+    <section id="profile" class="profile hidden">
+      <div class="profile-head">
+        <div><div class="eyebrow">PLAYER PROFILE</div><h2 id="playerName">Player</h2><div class="muted" id="playerTag"></div></div>
+        <div class="townhall"><small>TOWN HALL</small><strong id="townHall">—</strong></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><small>EXPERIENCE</small><b id="xp">—</b></div>
+        <div class="stat"><small>TROPHIES</small><b id="trophies">—</b></div>
+        <div class="stat"><small>BEST</small><b id="best">—</b></div>
+      </div>
+      <div class="section-title">CLAN</div><div class="clan-card" id="clan">No clan information</div>
+      <div class="section-title">HEROES</div><div id="heroes" class="items"></div>
+      <div class="section-title">TROOPS</div><div id="troops" class="items"></div>
+      <div class="section-title">SPELLS</div><div id="spells" class="items"></div>
+      <p class="footnote">Levels shown are the public levels returned by Supercell's API. Some data may be absent depending on the account.</p>
+    </section>
+  </main>
+  <footer>SHADOW CLASH <span>UNOFFICIAL COMMUNITY TOOL · NOT AFFILIATED WITH SUPERCELL</span></footer>
+  <script src="/app.js"></script>
+</body>
+</html>

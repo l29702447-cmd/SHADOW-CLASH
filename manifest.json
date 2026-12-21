@@ -1,0 +1,5 @@
+{
+ "name":"SHADOW CLASH","short_name":"SHADOW CLASH","start_url":"/","display":"standalone",
+ "background_color":"#100b1b","theme_color":"#100b1b",
+ "icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

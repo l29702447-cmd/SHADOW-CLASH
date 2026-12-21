@@ -1,0 +1,8 @@
+{
+  "name": "shadow-clash",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SHADOW CLASH - Clash of Clans player profile PWA",
+  "scripts": {"start": "node server.js"},
+  "dependencies": {"express": "^4.21.2"}
+}
