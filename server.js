@@ -6,7 +6,13 @@ const TOKEN = process.env.SUPERCELL_API_TOKEN;
 
 const PUBLIC_FILES = ["index.html", "style.css", "app.js", "sw.js", "manifest.json", "icon.svg", "sitemap.xml"];
 app.get("/", (req, res) => res.sendFile(path.join(__dirname, "index.html")));
-PUBLIC_FILES.forEach((f) => app.get(`/${f}`, (req, res) => res.sendFile(path.join(__dirname, f))));
+app.get("/sitemap.xml", (req, res) => {
+  res.type("application/xml").sendFile(path.join(__dirname, "sitemap.xml"));
+});
+
+PUBLIC_FILES.filter(f => f !== "sitemap.xml").forEach((f) => {
+  app.get(`/${f}`, (req, res) => res.sendFile(path.join(__dirname, f)));
+});
 
 app.get("/api/player/:tag", async (req, res) => {
   if (!TOKEN) return res.status(503).json({ error: "API key is not configured on the server yet." });
