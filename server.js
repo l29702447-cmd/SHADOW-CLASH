@@ -4,7 +4,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const TOKEN = process.env.SUPERCELL_API_TOKEN;
 
-const PUBLIC_FILES = ["index.html", "style.css", "app.js", "sw.js", "manifest.json", "icon.svg"];
+const PUBLIC_FILES = ["index.html", "style.css", "app.js", "sw.js", "manifest.json", "icon.svg", "sitemap.xml"];
 app.get("/", (req, res) => res.sendFile(path.join(__dirname, "index.html")));
 PUBLIC_FILES.forEach((f) => app.get(`/${f}`, (req, res) => res.sendFile(path.join(__dirname, f))));
 
